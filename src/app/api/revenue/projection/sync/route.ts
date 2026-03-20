@@ -103,7 +103,6 @@ export async function POST(request: NextRequest) {
     console.log('[Contract Sync] Batch upserting contracts to database...');
 
     const BATCH_SIZE = 100;
-    let totalProcessed = 0;
     const errors: string[] = [];
 
     for (let i = 0; i < allContractData.length; i += BATCH_SIZE) {
@@ -114,7 +113,7 @@ export async function POST(request: NextRequest) {
       console.log(`[Contract Sync] Processing batch ${batchNumber}/${totalBatches} (${batch.length} contracts)...`);
 
       try {
-        const { error, count } = await supabaseAdmin
+        const { error } = await supabaseAdmin
           .from('contracts')
           .upsert(batch, {
             onConflict: 'mx_contract_id,merchant_id',
@@ -125,7 +124,6 @@ export async function POST(request: NextRequest) {
           console.error(`[Contract Sync] Error in batch ${batchNumber}:`, error);
           errors.push(`Batch ${batchNumber}: ${error.message}`);
         } else {
-          totalProcessed += batch.length;
           console.log(`[Contract Sync] Batch ${batchNumber} completed: ${batch.length} contracts`);
         }
       } catch (batchError) {

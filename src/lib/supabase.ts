@@ -4,6 +4,8 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 
 // Client for browser/client-side operations only
+// NOTE: Currently unused - all operations go through supabase-server.ts (admin client)
+// Kept for future client-side RLS-based queries if needed
 export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
 // Types for our database tables
@@ -17,7 +19,6 @@ export type Database = {
           first_name: string | null
           last_name: string | null
           password_hash: string
-          password_plain: string | null
           role: 'super_admin' | 'tenant_user'
           is_active: boolean
           last_login_at: string | null
@@ -30,7 +31,6 @@ export type Database = {
           first_name?: string | null
           last_name?: string | null
           password_hash: string
-          password_plain?: string | null
           role?: 'super_admin' | 'tenant_user'
           is_active?: boolean
           last_login_at?: string | null
@@ -43,7 +43,6 @@ export type Database = {
           first_name?: string | null
           last_name?: string | null
           password_hash?: string
-          password_plain?: string | null
           role?: 'super_admin' | 'tenant_user'
           is_active?: boolean
           last_login_at?: string | null

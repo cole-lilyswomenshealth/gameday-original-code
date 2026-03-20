@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 export function AppBar() {
-  const { user, logout, isSuperAdmin } = useAuth();
+  const { user, logout } = useAuth();
 
   if (!user) {
     return null;

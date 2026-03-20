@@ -1,11 +1,8 @@
-import { Contract, MRRCalculation, DailyProjection, CategoryBreakdown } from '@/types/contract';
+import { Contract, MRRCalculation, DailyProjection } from '@/types/contract';
 import {
   startOfMonth,
   endOfMonth,
   addMonths,
-  differenceInDays,
-  parseISO,
-  format
 } from 'date-fns';
 
 /**

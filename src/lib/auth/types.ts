@@ -14,7 +14,6 @@ export interface User {
 
 export interface UserWithPassword extends User {
   passwordHash: string;
-  originalPassword: string; // Plain text password for admin viewing
 }
 
 export interface TenantAccess {

@@ -13,7 +13,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import { MXPayment } from '@/types/invoice';
-import { formatCurrency, formatDate, formatDateTime } from '@/lib/utils';
+import { formatCurrency, formatDateTime } from '@/lib/utils';
 
 interface ContractPaymentHistoryProps {
   contractId: number;

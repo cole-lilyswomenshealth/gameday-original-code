@@ -7,7 +7,7 @@ import { RevenueProjectionHeader } from '@/components/revenue/revenue-projection
 import { RevenueMetrics } from '@/components/revenue/revenue-metrics';
 import { ProjectionChart } from '@/components/revenue/projection-chart';
 import { UpcomingPayments } from '@/components/revenue/upcoming-payments';
-import { DailyProjection, ProjectionResponse } from '@/types/contract';
+import { ProjectionResponse } from '@/types/contract';
 
 type DatePreset = 'thisMonth' | 'nextMonth' | 'next30days' | 'custom';
 

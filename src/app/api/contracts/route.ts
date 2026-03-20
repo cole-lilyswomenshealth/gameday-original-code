@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
       query = query.lte('next_bill_date::date', dateEnd);
     }
 
-    const { data, error, count } = await query;
+    const { data, error } = await query;
 
     if (error) {
       console.error('[Contracts API] Error fetching contracts:', error);

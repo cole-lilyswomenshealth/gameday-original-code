@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyTokenEdge } from '@/lib/auth/server-utils';
-import { createServerClient } from '@/lib/supabase-server';
+import { createEdgeClient } from '@/lib/supabase-edge';
 
 // Protected routes that require authentication
 const protectedRoutes = [
@@ -114,7 +114,7 @@ export async function middleware(request: NextRequest) {
       // For tenant users, fetch tenant role from database
       if (payload.role === 'tenant_user') {
         try {
-          const supabase = createServerClient();
+          const supabase = createEdgeClient();
           const { data: tenantAccess } = await supabase
             .from('user_tenants')
             .select('tenant_role')

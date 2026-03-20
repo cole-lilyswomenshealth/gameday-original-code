@@ -52,7 +52,7 @@ const getCategoryTextColor = (category: string): string => {
   }
 };
 
-export function ProjectionChart({ upcomingPayments, dateRange }: ProjectionChartProps) {
+export function ProjectionChart({ upcomingPayments }: ProjectionChartProps) {
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',

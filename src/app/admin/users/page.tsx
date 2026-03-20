@@ -52,7 +52,6 @@ export default function AdminUsersPage(): React.JSX.Element {
     const userWithPassword: UserWithPassword = {
       ...newUser,
       passwordHash: '[NEWLY_CREATED]', // Placeholder for newly created users
-      originalPassword: '[NEWLY_CREATED]' // Placeholder for newly created users
     };
     setUsers(prevUsers => [userWithPassword, ...prevUsers]);
     setCreateDialogOpen(false);

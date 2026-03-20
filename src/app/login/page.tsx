@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Alert } from '@/components/ui/alert';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { Eye, EyeOff } from 'lucide-react';
+import { useAuth } from '@/lib/auth';
 
 // Form validation schema
 const loginSchema = z.object({
@@ -24,6 +25,7 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get('redirect') || '/dashboard';
+  const { login: authLogin } = useAuth();
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,22 +44,13 @@ function LoginForm() {
     setError(null);
 
     try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
+      const success = await authLogin(data.email, data.password);
 
-      const result = await response.json();
-
-      if (result.success) {
-        // Redirect to intended page or dashboard
+      if (success) {
         router.push(redirectTo);
-        router.refresh(); // Refresh to update auth state
+        router.refresh();
       } else {
-        setError(result.error || 'Login failed');
+        setError('Invalid email or password');
       }
     } catch (err) {
       console.error('Login error:', err);

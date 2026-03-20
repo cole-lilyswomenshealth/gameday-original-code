@@ -121,7 +121,6 @@ export async function createUser(userData: CreateUserRequest): Promise<User> {
       first_name: userData.firstName || null,
       last_name: userData.lastName || null,
       password_hash: passwordHash,
-      password_plain: userData.password, // Store plain password for admin viewing
       role: userData.role,
     })
     .select()
@@ -234,7 +233,6 @@ export async function getAllUsersWithPasswords(): Promise<UserWithPassword[]> {
     createdAt: user.created_at,
     updatedAt: user.updated_at,
     passwordHash: user.password_hash,
-    originalPassword: user.password_plain || '[PASSWORD_NOT_SET]',
   }));
 }
 
@@ -282,7 +280,6 @@ export async function resetUserPassword(userId: string, newPassword: string): Pr
     .from('users')
     .update({
       password_hash: passwordHash,
-      password_plain: newPassword,
       session_version: (userData.session_version || 1) + 1, // Increment for session invalidation
       updated_at: new Date().toISOString(),
     })

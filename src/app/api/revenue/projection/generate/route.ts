@@ -7,7 +7,6 @@ import { ProjectionResponse } from '@/types/contract';
 import {
   calculateTotalMRR,
   calculateProjectedRevenue,
-  getDailyProjections,
   getDailyProjectionsWithCategories,
   parseDateRange
 } from '@/lib/revenue-calculations';

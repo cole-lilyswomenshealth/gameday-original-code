@@ -14,7 +14,7 @@ interface UpcomingPaymentsProps {
   };
 }
 
-export function UpcomingPayments({ payments, dateRange }: UpcomingPaymentsProps) {
+export function UpcomingPayments({ payments }: UpcomingPaymentsProps) {
   const [expandedDates, setExpandedDates] = useState<Set<string>>(new Set());
   const [showAll, setShowAll] = useState(false);
 

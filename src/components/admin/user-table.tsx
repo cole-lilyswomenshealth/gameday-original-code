@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { RefreshCw, Eye, EyeOff, Copy, Check, RotateCcw } from 'lucide-react';
+import { RefreshCw, RotateCcw } from 'lucide-react';
 import { UserWithPassword } from '@/lib/auth/types';
 import { formatDateTime } from '@/lib/utils';
 import { useAdminTable } from '@/hooks/use-admin-table';
@@ -23,38 +23,7 @@ interface UserTableProps {
 const STORAGE_KEY = 'admin-user-table-preferences';
 
 export function UserTable({ users, loading, onRefresh }: UserTableProps): React.JSX.Element {
-  const [visiblePasswords, setVisiblePasswords] = useState<Set<string>>(new Set());
-  const [copiedPasswords, setCopiedPasswords] = useState<Set<string>>(new Set());
   const [resettingPasswords, setResettingPasswords] = useState<Set<string>>(new Set());
-
-  const togglePasswordVisibility = (userId: string): void => {
-    setVisiblePasswords(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(userId)) {
-        newSet.delete(userId);
-      } else {
-        newSet.add(userId);
-      }
-      return newSet;
-    });
-  };
-
-  const copyPasswordHash = async (userId: string, password: string): Promise<void> => {
-    try {
-      await navigator.clipboard.writeText(password);
-      setCopiedPasswords(prev => new Set(prev).add(userId));
-
-      setTimeout(() => {
-        setCopiedPasswords(prev => {
-          const newSet = new Set(prev);
-          newSet.delete(userId);
-          return newSet;
-        });
-      }, 2000);
-    } catch (err) {
-      console.error('Failed to copy password:', err);
-    }
-  };
 
   const resetUserPassword = async (userId: string): Promise<void> => {
     try {
@@ -106,11 +75,6 @@ export function UserTable({ users, loading, onRefresh }: UserTableProps): React.
         return newSet;
       });
     }
-  };
-
-  const maskPasswordHash = (password: string): string => {
-    if (password === '[PASSWORD_NOT_SET]') return password;
-    return '••••••••••••••••••••••••••••••••••••••••••••••••••••';
   };
 
   // Define columns
@@ -177,66 +141,27 @@ export function UserTable({ users, loading, onRefresh }: UserTableProps): React.
         },
       },
       {
-        id: 'password',
-        accessorKey: 'originalPassword',
-        header: 'Password',
-        size: 280,
-        minSize: 250,
-        maxSize: 350,
+        id: 'actions',
+        header: 'Actions',
+        size: 150,
+        minSize: 120,
+        maxSize: 200,
         enableSorting: false,
-        cell: ({ row, getValue }) => {
+        cell: ({ row }) => {
           const userId = row.original.id;
-          const password = getValue() as string;
-          const isVisible = visiblePasswords.has(userId);
-          const isCopied = copiedPasswords.has(userId);
           const isResetting = resettingPasswords.has(userId);
 
           return (
-            <div className="flex items-center gap-2 max-w-xs">
-              <code className="text-xs font-mono bg-muted px-2 py-1 rounded flex-1 truncate">
-                {isVisible ? password : maskPasswordHash(password)}
-              </code>
-              <div className="flex items-center gap-1">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => togglePasswordVisibility(userId)}
-                  className="h-6 w-6 p-0"
-                  title={isVisible ? 'Hide password' : 'Show password'}
-                >
-                  {isVisible ? (
-                    <EyeOff className="h-3 w-3" />
-                  ) : (
-                    <Eye className="h-3 w-3" />
-                  )}
-                </Button>
-                {password !== '[PASSWORD_NOT_SET]' && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => copyPasswordHash(userId, password)}
-                    className="h-6 w-6 p-0"
-                    title="Copy password"
-                  >
-                    {isCopied ? (
-                      <Check className="h-3 w-3 text-green-600" />
-                    ) : (
-                      <Copy className="h-3 w-3" />
-                    )}
-                  </Button>
-                )}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => resetUserPassword(userId)}
-                  disabled={isResetting}
-                  className="h-6 w-6 p-0"
-                  title="Reset password"
-                >
-                  <RotateCcw className={`h-3 w-3 ${isResetting ? 'animate-spin' : ''}`} />
-                </Button>
-              </div>
-            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => resetUserPassword(userId)}
+              disabled={isResetting}
+              className="flex items-center gap-1"
+            >
+              <RotateCcw className={`h-3 w-3 ${isResetting ? 'animate-spin' : ''}`} />
+              Reset Password
+            </Button>
           );
         },
       },
@@ -270,7 +195,7 @@ export function UserTable({ users, loading, onRefresh }: UserTableProps): React.
         ),
       },
     ],
-    [visiblePasswords, copiedPasswords, resettingPasswords]
+    [resettingPasswords]
   );
 
   // Use admin table hook

@@ -1,6 +1,6 @@
 'use client';
 
-import { DollarSign, TrendingUp, Calendar, Users, XCircle, CheckCircle, Target } from 'lucide-react';
+import { Calendar, XCircle, CheckCircle } from 'lucide-react';
 
 interface RevenueMetricsProps {
   dateRange: {

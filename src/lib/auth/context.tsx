@@ -38,6 +38,14 @@ export function AuthProvider({ children, initialUser = null }: AuthProviderProps
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Sync state when initialUser prop changes (e.g., after router.refresh())
+  useEffect(() => {
+    if (initialUser) {
+      setUser(initialUser);
+      setIsLoading(false);
+    }
+  }, [initialUser]);
+
   const refreshUser = async () => {
     try {
       setIsLoading(true);

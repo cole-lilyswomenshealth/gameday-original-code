@@ -7,45 +7,45 @@
 @custom-variant light (&:where(.light, .light *));
 
 /* ================================================
-   Modern Design System - Light Mode
+   Gameday Men's Health - Red/Black/White Theme
    ================================================ */
 :root {
-  /* Primary - Medical Blue */
-  --primary: 221 83% 53%;
-  --primary-hover: 221 83% 45%;
+  /* Primary - Gameday Red */
+  --primary: 0 84% 50%;
+  --primary-hover: 0 84% 42%;
   --primary-foreground: 0 0% 100%;
 
-  /* Secondary - Medical Green */
-  --secondary: 142 76% 36%;
-  --secondary-hover: 142 76% 30%;
+  /* Secondary - Dark Gray/Black */
+  --secondary: 0 0% 15%;
+  --secondary-hover: 0 0% 10%;
   --secondary-foreground: 0 0% 100%;
 
-  /* Accent - Purple */
-  --accent: 271 91% 65%;
-  --accent-hover: 271 91% 55%;
+  /* Accent - Bright Red */
+  --accent: 0 90% 55%;
+  --accent-hover: 0 90% 45%;
   --accent-foreground: 0 0% 100%;
 
   /* Backgrounds */
   --background: 0 0% 100%;
-  --surface: 220 14% 96%;
-  --surface-hover: 220 14% 94%;
+  --surface: 0 0% 96%;
+  --surface-hover: 0 0% 94%;
 
   /* Card */
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  --card-foreground: 0 0% 9%;
 
   /* Popover */
   --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --popover-foreground: 0 0% 9%;
 
   /* Text */
-  --foreground: 222 47% 11%;
-  --muted-foreground: 215 16% 47%;
+  --foreground: 0 0% 9%;
+  --muted-foreground: 0 0% 45%;
 
   /* Borders */
-  --border: 220 13% 91%;
-  --input: 220 13% 91%;
-  --ring: 221 83% 53%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 0 84% 50%;
 
   /* Status Colors */
   --success: 142 76% 36%;
@@ -55,15 +55,16 @@
   --destructive-foreground: 0 0% 100%;
   --info: 199 89% 48%;
 
-  /* Muted (for secondary text/backgrounds) */
-  --muted: 220 14% 96%;
+  /* Muted */
+  --muted: 0 0% 96%;
 
-  /* Sidebar specific colors */
-  --sidebar-background: 222 47% 11%;
-  --sidebar-foreground: 210 40% 98%;
-  --sidebar-accent: 221 83% 53%;
-  --sidebar-muted: 215 20% 65%;
+  /* Sidebar - Black with Red accent */
+  --sidebar-background: 0 0% 7%;
+  --sidebar-foreground: 0 0% 95%;
+  --sidebar-accent: 0 84% 50%;
+  --sidebar-muted: 0 0% 55%;
 }
+
 
 /* ================================================
    Tailwind CSS Theme Integration
@@ -99,38 +100,38 @@
 }
 
 /* ================================================
-   Modern Design System - Light Mode (explicit)
+   Light Mode (explicit)
    ================================================ */
 .light {
   --background: 0 0% 100%;
-  --foreground: 222 47% 11%;
-  --surface: 220 14% 96%;
-  --surface-hover: 220 14% 94%;
+  --foreground: 0 0% 9%;
+  --surface: 0 0% 96%;
+  --surface-hover: 0 0% 94%;
 
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  --card-foreground: 0 0% 9%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --popover-foreground: 0 0% 9%;
 
-  --primary: 221 83% 53%;
-  --primary-hover: 221 83% 45%;
+  --primary: 0 84% 50%;
+  --primary-hover: 0 84% 42%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 142 76% 36%;
-  --secondary-hover: 142 76% 30%;
+  --secondary: 0 0% 15%;
+  --secondary-hover: 0 0% 10%;
   --secondary-foreground: 0 0% 100%;
 
-  --accent: 271 91% 65%;
-  --accent-hover: 271 91% 55%;
+  --accent: 0 90% 55%;
+  --accent-hover: 0 90% 45%;
   --accent-foreground: 0 0% 100%;
 
-  --muted: 220 14% 96%;
-  --muted-foreground: 215 16% 47%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 45%;
 
-  --border: 220 13% 91%;
-  --input: 220 13% 91%;
-  --ring: 221 83% 53%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 0 84% 50%;
 
   --success: 142 76% 36%;
   --warning: 38 92% 50%;
@@ -139,43 +140,43 @@
   --destructive-foreground: 0 0% 100%;
   --info: 199 89% 48%;
 
-  --sidebar-background: 222 47% 11%;
-  --sidebar-foreground: 210 40% 98%;
-  --sidebar-accent: 221 83% 53%;
-  --sidebar-muted: 215 20% 65%;
+  --sidebar-background: 0 0% 7%;
+  --sidebar-foreground: 0 0% 95%;
+  --sidebar-accent: 0 84% 50%;
+  --sidebar-muted: 0 0% 55%;
 }
 
 /* ================================================
-   Modern Design System - Dark Mode
+   Dark Mode - Black with Red accents
    ================================================ */
 .dark {
-  --background: 222 47% 4%;
-  --foreground: 210 40% 98%;
-  --surface: 222 47% 8%;
-  --surface-hover: 222 47% 12%;
+  --background: 0 0% 5%;
+  --foreground: 0 0% 95%;
+  --surface: 0 0% 10%;
+  --surface-hover: 0 0% 14%;
 
-  --card: 222 47% 8%;
-  --card-foreground: 210 40% 98%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 95%;
 
-  --popover: 222 47% 8%;
-  --popover-foreground: 210 40% 98%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 95%;
 
-  --primary: 221 83% 53%;
-  --primary-hover: 221 83% 60%;
+  --primary: 0 84% 50%;
+  --primary-hover: 0 84% 58%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 142 76% 36%;
+  --secondary: 0 0% 20%;
   --secondary-foreground: 0 0% 100%;
 
-  --accent: 271 91% 65%;
+  --accent: 0 90% 55%;
   --accent-foreground: 0 0% 100%;
 
-  --muted: 217 33% 17%;
-  --muted-foreground: 215 20% 65%;
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 60%;
 
-  --border: 217 33% 17%;
-  --input: 217 33% 17%;
-  --ring: 221 83% 53%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+  --ring: 0 84% 50%;
 
   --success: 142 76% 36%;
   --warning: 38 92% 50%;
@@ -184,10 +185,10 @@
   --destructive-foreground: 0 0% 100%;
   --info: 199 89% 48%;
 
-  --sidebar-background: 222 47% 11%;
-  --sidebar-foreground: 210 40% 98%;
-  --sidebar-accent: 221 83% 53%;
-  --sidebar-muted: 215 20% 65%;
+  --sidebar-background: 0 0% 4%;
+  --sidebar-foreground: 0 0% 95%;
+  --sidebar-accent: 0 84% 50%;
+  --sidebar-muted: 0 0% 50%;
 }
 
 /* ================================================
@@ -203,12 +204,10 @@ body {
   font-feature-settings: "rlig" 1, "calt" 1;
 }
 
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
-/* Focus visible styles */
 *:focus-visible {
   outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
@@ -217,8 +216,6 @@ html {
 /* ================================================
    Utility Classes
    ================================================ */
-
-/* Scrollbar styles */
 .scrollbar-thin::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -238,32 +235,19 @@ html {
   background: hsl(var(--muted-foreground) / 0.5);
 }
 
-/* Animation utilities */
 @keyframes slideIn {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0);
-  }
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
 }
 
 @keyframes slideOut {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .animate-slideIn {

@@ -83,7 +83,7 @@ export function Sidebar() {
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[hsl(var(--sidebar-accent))]">
                   <TrendingUp className="h-5 w-5 text-white" />
                 </div>
-                <span className="text-lg font-bold">SaaS</span>
+                <span className="text-lg font-bold">Gameday</span>
               </Link>
             )}
             {collapsed && (

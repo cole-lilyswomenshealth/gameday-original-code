@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Automation Dashboard",
-  description: "Invoice and transaction management system",
+  title: "Gameday Men's Health Dashboard",
+  description: "Gameday Men's Health - Invoice and transaction management system",
 };
 
 export default async function RootLayout({

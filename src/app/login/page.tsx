@@ -70,7 +70,7 @@ function LoginForm() {
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-bold">Sign In</CardTitle>
             <CardDescription>
-              Access your merchant dashboard
+              Gameday Men&apos;s Health Dashboard
             </CardDescription>
           </CardHeader>
           <CardContent>
